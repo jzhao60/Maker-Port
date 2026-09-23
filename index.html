@@ -262,10 +262,13 @@
             <h1>robotics portfolio</h1>
             <p class="subtitle">hey guys! i'm jason and here is the collection of my projects.</p>
             <nav>
-                <a onclick="showPage('home')" class="active">home</a>
-                <a onclick="showPage('into-the-deep')">into the deep</a>
-                <a onclick="showPage('centerstage')">centerstage</a>
-                <a onclick="showPage('hexapod')">hexapod</a>
+                <a data-page="home" onclick="showPage('home')" class="active">home</a>
+                <a data-page="into-the-deep-v1" onclick="showPage('into-the-deep-v1')">into the deep v1 robot</a>
+                <a data-page="into-the-deep-v2" onclick="showPage('into-the-deep-v2')">into the deep v2 robot</a>
+                <a data-page="decode" onclick="showPage('decode')">decode</a>
+                <a data-page="mechanical-flower" onclick="showPage('mechanical-flower')">mechanical flower</a>
+                <a data-page="centerstage" onclick="showPage('centerstage')">centerstage</a>
+                <a data-page="hexapod" onclick="showPage('hexapod')">hexapod</a>
             </nav>
         </header>
 
@@ -283,7 +286,19 @@
             <div class="section">
                 <h2>featured projects</h2>
 
-                <div class="project-card" onclick="showPage('into-the-deep')">
+                <div class="project-card" onclick="showPage('decode')">
+                    <div class="project-header">
+                        <div>
+                            <div class="project-title">decode</div>
+                            <div class="project-date">2025-2026 season</div>
+                        </div>
+                    </div>
+                    <p class="project-description">
+                        coming soon.
+                    </p>
+                </div>
+
+                <div class="project-card" onclick="showPage('into-the-deep-v2')">
                     <div class="project-header">
                         <div>
                             <div class="project-title">into the deep</div>
@@ -295,7 +310,7 @@
                         to achieve optimal speed ratios. implemented direct lift-to-drivetrain mounting for improved stability.
                     </p>
                     <div class="image-gallery">
-                        <img src="maker port photos/competition picture.png" alt="into the deep robot">
+                        <img src="photos/competition picture.png" alt="into the deep robot">
                     </div>
                     <div class="project-tech">
                         <span class="tech-tag">inverse kinematics</span>
@@ -316,13 +331,25 @@
                         compact design while maintaining easy assembly and serviceability.
                     </p>
                     <div class="image-gallery">
-                        <img src="maker port photos/swerve.png" alt="swerve drive cad">
+                        <img src="photos/swerve.png" alt="swerve drive cad">
                     </div>
                     <div class="project-tech">
                         <span class="tech-tag">modular design</span>
                         <span class="tech-tag">swerve drive</span>
                         <span class="tech-tag">mechanical integration</span>
                     </div>
+                </div>
+
+                <div class="project-card" onclick="showPage('mechanical-flower')">
+                    <div class="project-header">
+                        <div>
+                            <div class="project-title">mechanical flower</div>
+                            <div class="project-date">2026</div>
+                        </div>
+                    </div>
+                    <p class="project-description">
+                        coming soon.
+                    </p>
                 </div>
 
                 <div class="project-card" onclick="showPage('hexapod')">
@@ -345,63 +372,10 @@
             </div>
         </div>
 
-        <!-- INTO THE DEEP PAGE -->
-        <div id="into-the-deep" class="page">
+        <!-- INTO THE DEEP V1 PAGE -->
+        <div id="into-the-deep-v1" class="page">
             <div class="section">
-                <h2>into the deep (2024-2025)</h2>
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <div>
-                            <div class="project-title">robot v2 - complete redesign</div>
-                            <div class="project-date">december 2024 - march 2025</div>
-                        </div>
-                    </div>
-
-                    <p class="project-description">
-                        for this redesign of our team's itd robot, i addressed the main concerns with the original robot
-                        by directly attaching the lift to the drivetrain instead of using a separate plate and using a
-                        wheel/spool assembly instead of a linkage. i also added a lot more crossbeams for stability.
-                    </p>
-
-                    <div class="subsection">
-                        <h3>carousel wheel / spool</h3>
-                        <p>
-                            due to the complexity and unreliability of the drv4b, i opted to change it to a string-driven
-                            assembly, similar to that of the vertical extension but driven with servos. the spool had to be
-                            driven by servos due to the eight-motor limit imposed on ftc robots, and the weight of the slide
-                            assembly needed to be under a certain amount. the problem with the servos was that they could not
-                            output enough rpm to move the extendo at the speed required for the high cycles throughout each
-                            match, so i used a series of inverse kinematics equations in comparison to a motor of 1150 rpm
-                            to calculate the gear ratio necessary to achieve as close to the speed needed.
-                        </p>
-                    </div>
-
-                    <div class="image-gallery">
-                        <img src="maker port photos/carosel.png" alt="carousel wheel mechanism">
-                        <img src="maker port photos/caro calcs.png" alt="inverse kinematics calculations">
-                    </div>
-
-                    <div class="subsection">
-                        <h3>arm / claw assembly</h3>
-                        <p>
-                            along with gaining another degree of freedom for the rotation of the claw, the design of the claw
-                            was changed to one that was open-sourced by gear wizards, ftc team 16917. additionally, the arm
-                            was compacted and driven by one servo motor instead of two for less weight.
-                        </p>
-                    </div>
-
-                    <div class="image-gallery">
-                        <img src="maker port photos/arm.png" alt="arm and claw assembly">
-                    </div>
-
-                    <div class="project-tech">
-                        <span class="tech-tag">inverse kinematics</span>
-                        <span class="tech-tag">string drive</span>
-                        <span class="tech-tag">servo control</span>
-                        <span class="tech-tag">weight optimization</span>
-                    </div>
-                </div>
+                <h2>into the deep v1 robot (2024-2025)</h2>
 
                 <div class="project-card">
                     <div class="project-header">
@@ -418,8 +392,8 @@
                     </p>
 
                     <div class="image-gallery">
-                        <img src="maker port photos/itd bot.png" alt="robot v1 overview">
-                        <img src="maker port photos/old bot.png" alt="robot v1 side view">
+                        <img src="photos/itd bot.png" alt="robot v1 overview">
+                        <img src="photos/old bot.png" alt="robot v1 side view">
                     </div>
 
                     <div class="subsection">
@@ -434,7 +408,7 @@
                     </div>
 
                     <div class="image-gallery">
-                        <img src="maker port photos/double reverse.png" alt="drv4b linkage">
+                        <img src="photos/double reverse.png" alt="drv4b linkage">
                     </div>
 
                     <div class="subsection">
@@ -442,8 +416,8 @@
                     </div>
 
                     <div class="image-gallery">
-                        <img src="maker port photos/slides assembly.png" alt="slides assembly">
-                        <img src="maker port photos/slides.png" alt="slide mechanism">
+                        <img src="photos/slides assembly.png" alt="slides assembly">
+                        <img src="photos/slides.png" alt="slide mechanism">
                     </div>
 
                     <div class="subsection">
@@ -456,7 +430,7 @@
                     </div>
 
                     <div class="image-gallery">
-                        <img src="maker port photos/slides ex.png" alt="slide extension diagram">
+                        <img src="photos/slides ex.png" alt="slide extension diagram">
                     </div>
 
                     <div class="project-tech">
@@ -483,14 +457,126 @@
                     </p>
 
                     <div class="image-gallery">
-                        <img src="maker port photos/ri3d.png" alt="robot in 3 days cad">
-                        <img src="maker port photos/ri3d irl.png" alt="robot in 3 days built">
+                        <img src="photos/ri3d.png" alt="robot in 3 days cad">
+                        <img src="photos/ri3d irl.png" alt="robot in 3 days built">
                     </div>
 
                     <div class="project-tech">
                         <span class="tech-tag">rapid prototyping</span>
                         <span class="tech-tag">3d printed gears</span>
                         <span class="tech-tag">telescoping mechanism</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- INTO THE DEEP V2 PAGE -->
+        <div id="into-the-deep-v2" class="page">
+            <div class="section">
+                <h2>into the deep v2 robot (2024-2025)</h2>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <div>
+                            <div class="project-title">robot v2 - complete redesign</div>
+                            <div class="project-date">december 2024 - march 2025</div>
+                        </div>
+                    </div>
+
+                    <p class="project-description">
+                        for this redesign of our team's itd robot, i addressed the main concerns with the original robot
+                        by directly attaching the lift to the drivetrain instead of using a separate plate and using a
+                        wheel/spool assembly instead of a linkage. i also added a lot more crossbeams for stability.
+                    </p>
+
+                    <div class="image-gallery">
+                        <img src="photos/competition picture.png" alt="into the deep v2 robot">
+                    </div>
+
+                    <div class="subsection">
+                        <h3>carousel wheel / spool</h3>
+                        <p>
+                            due to the complexity and unreliability of the drv4b, i opted to change it to a string-driven
+                            assembly, similar to that of the vertical extension but driven with servos. the spool had to be
+                            driven by servos due to the eight-motor limit imposed on ftc robots, and the weight of the slide
+                            assembly needed to be under a certain amount. the problem with the servos was that they could not
+                            output enough rpm to move the extendo at the speed required for the high cycles throughout each
+                            match, so i used a series of inverse kinematics equations in comparison to a motor of 1150 rpm
+                            to calculate the gear ratio necessary to achieve as close to the speed needed.
+                        </p>
+                    </div>
+
+                    <div class="image-gallery">
+                        <img src="photos/carosel.png" alt="carousel wheel mechanism">
+                        <img src="photos/caro calcs.png" alt="inverse kinematics calculations">
+                    </div>
+
+                    <div class="subsection">
+                        <h3>arm / claw assembly</h3>
+                        <p>
+                            along with gaining another degree of freedom for the rotation of the claw, the design of the claw
+                            was changed to one that was open-sourced by gear wizards, ftc team 16917. additionally, the arm
+                            was compacted and driven by one servo motor instead of two for less weight.
+                        </p>
+                    </div>
+
+                    <div class="image-gallery">
+                        <img src="photos/arm.png" alt="arm and claw assembly">
+                    </div>
+
+                    <div class="project-tech">
+                        <span class="tech-tag">inverse kinematics</span>
+                        <span class="tech-tag">string drive</span>
+                        <span class="tech-tag">servo control</span>
+                        <span class="tech-tag">weight optimization</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DECODE PAGE -->
+        <div id="decode" class="page">
+            <div class="section">
+                <h2>decode (2025-2026)</h2>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <div>
+                            <div class="project-title">decode robot</div>
+                            <div class="project-date">2025-2026 season</div>
+                        </div>
+                    </div>
+
+                    <p class="project-description">
+                        coming soon.
+                    </p>
+
+                    <div class="image-gallery">
+                        <img src="photos/decode.png" alt="decode robot">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MECHANICAL FLOWER PAGE -->
+        <div id="mechanical-flower" class="page">
+            <div class="section">
+                <h2>mechanical flower (2026)</h2>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <div>
+                            <div class="project-title">mechanical flower</div>
+                            <div class="project-date">2026</div>
+                        </div>
+                    </div>
+
+                    <p class="project-description">
+                        coming soon.
+                    </p>
+
+                    <div class="image-gallery">
+                        <img src="photos/flower_1.jpg" alt="mechanical flower">
                     </div>
                 </div>
             </div>
@@ -519,8 +605,8 @@
                     </p>
 
                     <div class="image-gallery">
-                        <img src="maker port photos/swerve.png" alt="swerve drive cad model">
-                        <img src="maker port photos/swerve irl.png" alt="swerve drive physical build">
+                        <img src="photos/swerve.png" alt="swerve drive cad model">
+                        <img src="photos/swerve irl.png" alt="swerve drive physical build">
                     </div>
 
                     <div class="project-tech">
@@ -548,7 +634,7 @@
                     </p>
 
                     <div class="image-gallery">
-                        <img src="maker port photos/intake.png" alt="intake mechanism">
+                        <img src="photos/intake.png" alt="intake mechanism">
                     </div>
 
                     <div class="project-tech">
@@ -575,7 +661,7 @@
                     </p>
 
                     <div class="image-gallery">
-                        <img src="maker port photos/claw.png" alt="claw mechanism">
+                        <img src="photos/claw.png" alt="claw mechanism">
                     </div>
 
                     <div class="project-tech">
@@ -652,8 +738,9 @@
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
             document.getElementById(pageId).classList.add('active');
 
-            document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
-            event.target.classList.add('active');
+            document.querySelectorAll('nav a').forEach(a => {
+                a.classList.toggle('active', a.dataset.page === pageId);
+            });
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
