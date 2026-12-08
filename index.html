@@ -3,747 +3,641 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>robotics portfolio</title>
+    <title>Jason Zhao · Robotics Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Kode+Mono:wght@400;500;600;700&display=swap');
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --ink: #1d2033;
+            --ink-soft: #4a4d5e;
+            --ink-faint: #8a8c99;
+            --line: #c9cad1;
+            --tile: #f3f3f1;
+            --bg: #ffffff;
+            --serif: 'Cormorant Garamond', Georgia, serif;
+            --sans: 'Montserrat', system-ui, sans-serif;
         }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Kode Mono', monospace, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: #44BB77;
-            color: #5E515D;
-            line-height: 1.6;
-            text-transform: lowercase;
-            font-weight: 700;
-        }
-
-        .container {
-            max-width: 700px;
-            margin: 0 auto;
-            padding: 4rem 2rem;
-        }
-
-        header {
-            margin-bottom: 4rem;
-            animation: fadeInUp 0.8s ease;
-        }
-
-        h1 {
-            font-size: 3.5rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-            color: #5E515D;
-            letter-spacing: -0.02em;
-        }
-
-        .subtitle {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--serif);
             font-size: 1.2rem;
-            color: rgba(94, 81, 93, 0.7);
-            margin-bottom: 2rem;
-            font-weight: 700;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
         }
 
-        nav {
-            display: flex;
-            gap: 2rem;
-            margin-top: 2rem;
-            flex-wrap: wrap;
+        a { color: inherit; }
+
+        /* ---------- header ---------- */
+        .site-header {
+            text-align: center;
+            padding: 2.2rem 1rem 0;
         }
 
-        nav a {
-            color: rgba(94, 81, 93, 0.6);
+        .brand {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
             text-decoration: none;
-            font-size: 0.95rem;
-            transition: all 0.3s;
             cursor: pointer;
-            font-weight: 500;
-            padding: 0.5rem 1rem;
-            border-radius: 8px;
-            border: 1px solid transparent;
         }
 
-        nav a:hover {
-            color: #5E515D;
-            background: rgba(255, 255, 255, 0.2);
-            border-color: rgba(255, 255, 255, 0.3);
+        .brand-mark {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 18px;
+            background: var(--ink);
+            color: #fff;
+            font-family: var(--sans);
+            font-size: 0.6rem;
+            letter-spacing: 0.2em;
+            padding-left: 0.2em;
         }
 
-        nav a.active {
-            color: #5E515D;
-            background: rgba(255, 255, 255, 0.3);
-            border-color: rgba(255, 255, 255, 0.4);
+        .brand-name {
+            font-family: var(--sans);
+            font-size: 1.15rem;
+            letter-spacing: 0.01em;
+        }
+
+        /* ---------- layout ---------- */
+        .wrap {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .page { display: none; }
+        .page.active { display: block; animation: fade 0.5s ease; }
+
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: none; }
+        }
+
+        /* ---------- home ---------- */
+        .hero {
+            text-align: center;
+            padding: 6.5rem 1rem 7rem;
+        }
+
+        .hero h1 {
+            font-weight: 400;
+            font-size: clamp(2.3rem, 5vw, 3.6rem);
+            line-height: 1.25;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero p {
+            margin: 1.8rem auto 0;
+            max-width: 620px;
+            color: var(--ink-soft);
+            font-size: 1.25rem;
         }
 
         .section {
-            margin-bottom: 5rem;
-            animation: fadeInUp 0.8s ease;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            padding-bottom: 6rem;
         }
 
-        .section h2 {
-            font-size: 2rem;
-            margin-bottom: 2rem;
-            color: #5E515D;
-            font-weight: 600;
-            letter-spacing: -0.01em;
+        .section-title {
+            font-weight: 400;
+            font-size: clamp(2.2rem, 4vw, 3.2rem);
+            line-height: 1.2;
+            align-self: start;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid var(--line);
+            justify-self: start;
+            min-width: min(100%, 445px);
         }
 
-        .project-card {
-            background: rgba(255, 255, 255, 0.3);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 12px;
-            padding: 2rem;
-            margin-bottom: 2rem;
-            transition: all 0.3s ease;
+        .project-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2.2rem;
+        }
+
+        .project-row {
+            display: grid;
+            grid-template-columns: 212px 1fr;
+            gap: 1.4rem;
+            align-items: start;
+            text-decoration: none;
             cursor: pointer;
         }
 
-        .project-card:hover {
-            background: rgba(255, 255, 255, 0.4);
-            transform: translateY(-2px);
+        .thumb {
+            width: 212px;
+            height: 141px;
+            overflow: hidden;
+            background: var(--tile);
         }
 
-        .project-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: start;
-            margin-bottom: 1rem;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .project-title {
-            font-size: 1.5rem;
-            color: #5E515D;
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-        }
-
-        .project-date {
-            color: rgba(94, 81, 93, 0.6);
-            font-size: 0.9rem;
-            font-weight: 400;
-        }
-
-        .project-description {
-            color: rgba(94, 81, 93, 0.8);
-            margin-bottom: 1.5rem;
-            line-height: 1.8;
-        }
-
-        .project-tech {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-top: 1rem;
-        }
-
-        .tech-tag {
-            background: rgba(255, 255, 255, 0.4);
-            color: rgba(94, 81, 93, 0.8);
-            padding: 0.4rem 0.8rem;
-            border-radius: 6px;
-            font-size: 0.85rem;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            font-weight: 500;
-        }
-
-        .image-gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1rem;
-            margin: 1.5rem 0;
-        }
-
-        .image-gallery img {
+        .thumb img {
             width: 100%;
-            height: auto;
-            aspect-ratio: 16 / 9;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .thumb.render img {
             object-fit: contain;
-            background: rgba(255, 255, 255, 0.3);
-            border-radius: 8px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            transition: transform 0.3s, border-color 0.3s;
-            padding: 0.5rem;
+            padding: 0.6rem;
         }
 
-        .image-gallery img:hover {
-            transform: scale(1.02);
-            border-color: rgba(255, 255, 255, 0.5);
-        }
-
-        .github-link {
-            display: inline-flex;
+        .thumb.blank {
+            display: flex;
             align-items: center;
-            gap: 0.5rem;
-            color: #5E515D;
+            justify-content: center;
+            font-style: italic;
+            color: var(--ink-faint);
+            font-size: 1.1rem;
+        }
+
+        .project-row:hover .thumb img { transform: scale(1.04); }
+
+        .row-title {
+            font-size: 1.4rem;
+            line-height: 1.3;
+            margin-top: -0.2rem;
+        }
+
+        .row-meta {
+            font-family: var(--sans);
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--ink-faint);
+            margin-top: 0.25rem;
+        }
+
+        .read-more {
+            display: inline-block;
+            margin-top: 0.5rem;
+            font-size: 1.05rem;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        .project-row:hover .read-more { border-color: var(--ink); }
+
+        /* ---------- project pages ---------- */
+        .article {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 4rem 0 6rem;
+        }
+
+        .back {
+            font-family: var(--sans);
+            font-size: 0.8rem;
+            letter-spacing: 0.06em;
             text-decoration: none;
-            padding: 0.75rem 1.5rem;
-            border: 1px solid rgba(94, 81, 93, 0.3);
-            border-radius: 8px;
-            transition: all 0.3s;
-            margin-top: 1rem;
-            background: rgba(255, 255, 255, 0.2);
+            color: var(--ink-soft);
+            cursor: pointer;
+        }
+
+        .back:hover { color: var(--ink); }
+
+        .article h1 {
+            font-weight: 400;
+            font-size: clamp(2.4rem, 5vw, 3.4rem);
+            line-height: 1.15;
+            margin-top: 2.5rem;
+        }
+
+        .article .season {
+            font-family: var(--sans);
+            font-size: 0.78rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--ink-faint);
+            margin-top: 0.8rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .part { margin-top: 3.5rem; }
+
+        .part h2 {
+            font-weight: 400;
+            font-size: 2rem;
+            line-height: 1.2;
+        }
+
+        .part .dates {
+            font-family: var(--sans);
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--ink-faint);
+            margin-top: 0.4rem;
+        }
+
+        .part h3 {
             font-weight: 500;
+            font-size: 1.4rem;
+            margin-top: 2.2rem;
         }
 
-        .github-link:hover {
-            border-color: rgba(94, 81, 93, 0.5);
-            background: rgba(255, 255, 255, 0.3);
+        .part p {
+            color: var(--ink-soft);
+            margin-top: 0.9rem;
         }
 
-        .subsection {
-            margin: 1.5rem 0;
+        .figures {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+            margin-top: 1.6rem;
         }
 
-        .subsection h3 {
-            color: #5E515D;
-            font-size: 1.2rem;
-            margin-bottom: 0.8rem;
-            font-weight: 600;
-        }
-
-        .subsection p {
-            color: rgba(94, 81, 93, 0.8);
-            line-height: 1.8;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 2.5rem;
-            }
-
-            .project-header {
-                flex-direction: column;
-            }
-
-            nav {
-                gap: 1rem;
-            }
-        }
-
-        .page {
-            display: none;
-        }
-
-        .page.active {
+        .figures img {
+            width: 100%;
+            aspect-ratio: 3 / 2;
+            object-fit: contain;
+            background: var(--tile);
             display: block;
         }
 
+        .tags {
+            margin-top: 1.6rem;
+            font-family: var(--sans);
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--ink-faint);
+        }
+
+        .tags span + span::before {
+            content: "·";
+            margin: 0 0.6em;
+        }
+
+        .ext-link {
+            display: inline-block;
+            margin-top: 1.4rem;
+            font-size: 1.1rem;
+            text-decoration: none;
+            border-bottom: 1px solid var(--ink);
+        }
+
+        /* ---------- footer ---------- */
         footer {
-            margin-top: 6rem;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.3);
             text-align: center;
-            color: rgba(94, 81, 93, 0.6);
-            font-size: 0.9rem;
+            font-family: var(--sans);
+            font-size: 0.75rem;
+            color: var(--ink-faint);
+            padding: 2.5rem 1rem 3rem;
+            border-top: 1px solid #ececef;
+        }
+
+        /* ---------- small screens ---------- */
+        @media (max-width: 860px) {
+            .section { grid-template-columns: 1fr; gap: 2rem; }
+            .hero { padding: 4.5rem 0.5rem 5rem; }
+        }
+
+        @media (max-width: 520px) {
+            .wrap { padding: 0 1rem; }
+            .project-row { grid-template-columns: 130px 1fr; gap: 1rem; }
+            .thumb { width: 130px; height: 90px; }
+            .row-title { font-size: 1.2rem; }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>robotics portfolio</h1>
-            <p class="subtitle">hey guys! i'm jason and here is the collection of my projects.</p>
-            <nav>
-                <a data-page="home" onclick="showPage('home')" class="active">home</a>
-                <a data-page="into-the-deep-v1" onclick="showPage('into-the-deep-v1')">into the deep v1 robot</a>
-                <a data-page="into-the-deep-v2" onclick="showPage('into-the-deep-v2')">into the deep v2 robot</a>
-                <a data-page="decode" onclick="showPage('decode')">decode</a>
-                <a data-page="mechanical-flower" onclick="showPage('mechanical-flower')">mechanical flower</a>
-                <a data-page="centerstage" onclick="showPage('centerstage')">centerstage</a>
-                <a data-page="hexapod" onclick="showPage('hexapod')">hexapod</a>
-            </nav>
-        </header>
+    <header class="site-header">
+        <a class="brand" href="#home">
+            <span class="brand-mark">JZ</span>
+            <span class="brand-name">Jason Zhao</span>
+        </a>
+    </header>
 
-        <!-- HOME PAGE -->
+    <main class="wrap">
+
+        <!-- ================= HOME ================= -->
         <div id="home" class="page active">
-            <div class="section">
-                <h2>about</h2>
-                <p style="color: rgba(94, 81, 93, 0.8); line-height: 1.8;">
-                    i design mechanical systems and cad models for ftc robotics competitions. my work focuses on innovative mechanisms,
-                    optimized kinematics, and iterative design processes to create competitive robots. from complex linkages to
-                    servo-driven assemblies, i enjoy solving engineering challenges through creative solutions.
+            <section class="hero">
+                <h1>Hi there! I'm Jason, and I design and build robots.</h1>
+                <p>
+                    I design mechanical systems and CAD models for FTC robotics competitions, with a focus on
+                    creative mechanisms, optimized kinematics and iterative design.
                 </p>
-            </div>
+            </section>
 
-            <div class="section">
-                <h2>featured projects</h2>
+            <section class="section">
+                <h2 class="section-title">Projects</h2>
 
-                <div class="project-card" onclick="showPage('decode')">
-                    <div class="project-header">
+                <div class="project-list">
+                    <a class="project-row" href="#decode">
+                        <div class="thumb render"><img src="photos/decode.png" alt="Decode robot CAD render"></div>
                         <div>
-                            <div class="project-title">decode</div>
-                            <div class="project-date">2025-2026 season</div>
+                            <div class="row-title">Decode Robot</div>
+                            <div class="row-meta">2025–2026 season</div>
+                            <span class="read-more">Read More &rarr;</span>
                         </div>
-                    </div>
-                    <p class="project-description">
-                        coming soon.
-                    </p>
-                </div>
-
-                <div class="project-card" onclick="showPage('into-the-deep-v2')">
-                    <div class="project-header">
-                        <div>
-                            <div class="project-title">into the deep</div>
-                            <div class="project-date">2024-2025 season</div>
-                        </div>
-                    </div>
-                    <p class="project-description">
-                        complete redesign featuring servo-driven spool mechanism with inverse kinematics calculations
-                        to achieve optimal speed ratios. implemented direct lift-to-drivetrain mounting for improved stability.
-                    </p>
-                    <div class="image-gallery">
-                        <img src="photos/competition picture.png" alt="into the deep robot">
-                    </div>
-                    <div class="project-tech">
-                        <span class="tech-tag">inverse kinematics</span>
-                        <span class="tech-tag">servo control</span>
-                        <span class="tech-tag">cad design</span>
-                    </div>
-                </div>
-
-                <div class="project-card" onclick="showPage('centerstage')">
-                    <div class="project-header">
-                        <div>
-                            <div class="project-title">centerstage</div>
-                            <div class="project-date">2023-2024 season</div>
-                        </div>
-                    </div>
-                    <p class="project-description">
-                        modular swerve drive system with custom battery holder integration. five iterations to achieve
-                        compact design while maintaining easy assembly and serviceability.
-                    </p>
-                    <div class="image-gallery">
-                        <img src="photos/swerve.png" alt="swerve drive cad">
-                    </div>
-                    <div class="project-tech">
-                        <span class="tech-tag">modular design</span>
-                        <span class="tech-tag">swerve drive</span>
-                        <span class="tech-tag">mechanical integration</span>
-                    </div>
-                </div>
-
-                <div class="project-card" onclick="showPage('mechanical-flower')">
-                    <div class="project-header">
-                        <div>
-                            <div class="project-title">mechanical flower</div>
-                            <div class="project-date">2026</div>
-                        </div>
-                    </div>
-                    <p class="project-description">
-                        coming soon.
-                    </p>
-                </div>
-
-                <div class="project-card" onclick="showPage('hexapod')">
-                    <div class="project-header">
-                        <div>
-                            <div class="project-title">hexapod walking robot</div>
-                            <div class="project-date">personal project</div>
-                        </div>
-                    </div>
-                    <p class="project-description">
-                        six-legged walking robot with custom inverse kinematics and dynamic gait patterns.
-                        features three-degree-of-freedom leg design for complex terrain navigation.
-                    </p>
-                    <div class="project-tech">
-                        <span class="tech-tag">inverse kinematics</span>
-                        <span class="tech-tag">gait planning</span>
-                        <span class="tech-tag">3d printing</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- INTO THE DEEP V1 PAGE -->
-        <div id="into-the-deep-v1" class="page">
-            <div class="section">
-                <h2>into the deep v1 robot (2024-2025)</h2>
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <div>
-                            <div class="project-title">robot v1 - initial design</div>
-                            <div class="project-date">september 2024 - december 2024</div>
-                        </div>
-                    </div>
-
-                    <p class="project-description">
-                        my overall design for this year's game was to have an extendo on the lift that would be able to
-                        intake from both the front and back of the robot to score the scoring elements. this is the first
-                        version of the robot i designed for the game, as my team later did a rebuild.
-                    </p>
-
-                    <div class="image-gallery">
-                        <img src="photos/itd bot.png" alt="robot v1 overview">
-                        <img src="photos/old bot.png" alt="robot v1 side view">
-                    </div>
-
-                    <div class="subsection">
-                        <h3>double reverse virtual four-bar (drv4b)</h3>
-                        <p>
-                            this design was inspired by ftc team 9614 hyperion during their centerstage game, and i chose
-                            this linkage for its range of motion, being able to reach the back and front of its pivot point.
-                            however, it was bulky and required too much torque. its main issue was being cantilevered / not
-                            constrained well, causing the first stage in the linkage to often not rotate the gears at the top.
-                            for the first qualifier of the year, we replaced this linkage with a two-bar for reliability.
-                        </p>
-                    </div>
-
-                    <div class="image-gallery">
-                        <img src="photos/double reverse.png" alt="drv4b linkage">
-                    </div>
-
-                    <div class="subsection">
-                        <h3>slides assembly</h3>
-                    </div>
-
-                    <div class="image-gallery">
-                        <img src="photos/slides assembly.png" alt="slides assembly">
-                        <img src="photos/slides.png" alt="slide mechanism">
-                    </div>
-
-                    <div class="subsection">
-                        <h3>stringing system</h3>
-                        <p>
-                            for linear vertical extension, i used a complex rigging system that only relies on one motor
-                            for each side to retract and extend. the main issues it had were with tensioning and stability
-                            due to the plate the slides were mounted on being unstable.
-                        </p>
-                    </div>
-
-                    <div class="image-gallery">
-                        <img src="photos/slides ex.png" alt="slide extension diagram">
-                    </div>
-
-                    <div class="project-tech">
-                        <span class="tech-tag">drv4b linkage</span>
-                        <span class="tech-tag">complex rigging</span>
-                        <span class="tech-tag">dual-direction intake</span>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <div>
-                            <div class="project-title">robot in two days</div>
-                            <div class="project-date">september 2024</div>
-                        </div>
-                    </div>
-
-                    <p class="project-description">
-                        in robot in two days, my team and i decided on having a telescoping mechanism using slides. i designed
-                        the pivot mechanism using 3d printed gears and included a loony claw on the end of our slides. instead
-                        of modeling the drivetrain, i decided to measure the distances i needed and put together the parts on
-                        the cad based on those measured distances. the main issue was that i was unfamiliar with stringing,
-                        and the stringing didn't work.
-                    </p>
-
-                    <div class="image-gallery">
-                        <img src="photos/ri3d.png" alt="robot in 3 days cad">
-                        <img src="photos/ri3d irl.png" alt="robot in 3 days built">
-                    </div>
-
-                    <div class="project-tech">
-                        <span class="tech-tag">rapid prototyping</span>
-                        <span class="tech-tag">3d printed gears</span>
-                        <span class="tech-tag">telescoping mechanism</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- INTO THE DEEP V2 PAGE -->
-        <div id="into-the-deep-v2" class="page">
-            <div class="section">
-                <h2>into the deep v2 robot (2024-2025)</h2>
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <div>
-                            <div class="project-title">robot v2 - complete redesign</div>
-                            <div class="project-date">december 2024 - march 2025</div>
-                        </div>
-                    </div>
-
-                    <p class="project-description">
-                        for this redesign of our team's itd robot, i addressed the main concerns with the original robot
-                        by directly attaching the lift to the drivetrain instead of using a separate plate and using a
-                        wheel/spool assembly instead of a linkage. i also added a lot more crossbeams for stability.
-                    </p>
-
-                    <div class="image-gallery">
-                        <img src="photos/competition picture.png" alt="into the deep v2 robot">
-                    </div>
-
-                    <div class="subsection">
-                        <h3>carousel wheel / spool</h3>
-                        <p>
-                            due to the complexity and unreliability of the drv4b, i opted to change it to a string-driven
-                            assembly, similar to that of the vertical extension but driven with servos. the spool had to be
-                            driven by servos due to the eight-motor limit imposed on ftc robots, and the weight of the slide
-                            assembly needed to be under a certain amount. the problem with the servos was that they could not
-                            output enough rpm to move the extendo at the speed required for the high cycles throughout each
-                            match, so i used a series of inverse kinematics equations in comparison to a motor of 1150 rpm
-                            to calculate the gear ratio necessary to achieve as close to the speed needed.
-                        </p>
-                    </div>
-
-                    <div class="image-gallery">
-                        <img src="photos/carosel.png" alt="carousel wheel mechanism">
-                        <img src="photos/caro calcs.png" alt="inverse kinematics calculations">
-                    </div>
-
-                    <div class="subsection">
-                        <h3>arm / claw assembly</h3>
-                        <p>
-                            along with gaining another degree of freedom for the rotation of the claw, the design of the claw
-                            was changed to one that was open-sourced by gear wizards, ftc team 16917. additionally, the arm
-                            was compacted and driven by one servo motor instead of two for less weight.
-                        </p>
-                    </div>
-
-                    <div class="image-gallery">
-                        <img src="photos/arm.png" alt="arm and claw assembly">
-                    </div>
-
-                    <div class="project-tech">
-                        <span class="tech-tag">inverse kinematics</span>
-                        <span class="tech-tag">string drive</span>
-                        <span class="tech-tag">servo control</span>
-                        <span class="tech-tag">weight optimization</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- DECODE PAGE -->
-        <div id="decode" class="page">
-            <div class="section">
-                <h2>decode (2025-2026)</h2>
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <div>
-                            <div class="project-title">decode robot</div>
-                            <div class="project-date">2025-2026 season</div>
-                        </div>
-                    </div>
-
-                    <p class="project-description">
-                        coming soon.
-                    </p>
-
-                    <div class="image-gallery">
-                        <img src="photos/decode.png" alt="decode robot">
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- MECHANICAL FLOWER PAGE -->
-        <div id="mechanical-flower" class="page">
-            <div class="section">
-                <h2>mechanical flower (2026)</h2>
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <div>
-                            <div class="project-title">mechanical flower</div>
-                            <div class="project-date">2026</div>
-                        </div>
-                    </div>
-
-                    <p class="project-description">
-                        coming soon.
-                    </p>
-
-                    <div class="image-gallery">
-                        <img src="photos/flower_1.jpg" alt="mechanical flower">
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- CENTERSTAGE PAGE -->
-        <div id="centerstage" class="page">
-            <div class="section">
-                <h2>centerstage (2023-2024)</h2>
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <div>
-                            <div class="project-title">swerve drive system</div>
-                            <div class="project-date">june 2024 - august 2024</div>
-                        </div>
-                    </div>
-
-                    <p class="project-description">
-                        for a team summer project, i spent two to three weeks making 5 different cad designs until i settled
-                        on one that i felt was satisfactory and built it. the hardest challenge of designing the swerve was
-                        creating one that was compact and though i wish i could've compacted it more, i am satisfied with the
-                        look of it. i designed each pod to be modular for easy assembly and integration with the other parts
-                        of the robot and i enjoyed creating a battery holder that connects the back two swerve pods and
-                        constrains the battery via a sliding plate that is held in by two pins.
-                    </p>
-
-                    <div class="image-gallery">
-                        <img src="photos/swerve.png" alt="swerve drive cad model">
-                        <img src="photos/swerve irl.png" alt="swerve drive physical build">
-                    </div>
-
-                    <div class="project-tech">
-                        <span class="tech-tag">swerve drive</span>
-                        <span class="tech-tag">modular design</span>
-                        <span class="tech-tag">iterative development</span>
-                        <span class="tech-tag">custom mounting</span>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <div>
-                            <div class="project-title">lightweight intake</div>
-                            <div class="project-date">january 2024 - june 2024</div>
-                        </div>
-                    </div>
-
-                    <p class="project-description">
-                        due to the weight of the original flip-down intake, i designed a new intake that was lighter due to
-                        having the ramp attached to the drivetrain rather than being a part of the intake and the plates were
-                        all made out of pla plastic. additionally, to prevent dragging, the intake would hover over the pixels.
-                        there are guides on the ramp and a cover on the top of the intake to prevent the pixels from getting
-                        stuck. its main issue was that it was hard to intake from preset stacks.
-                    </p>
-
-                    <div class="image-gallery">
-                        <img src="photos/intake.png" alt="intake mechanism">
-                    </div>
-
-                    <div class="project-tech">
-                        <span class="tech-tag">weight optimization</span>
-                        <span class="tech-tag">pla construction</span>
-                        <span class="tech-tag">anti-jam design</span>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <div>
-                            <div class="project-title">precision claw</div>
-                            <div class="project-date">december 2023</div>
-                        </div>
-                    </div>
-
-                    <p class="project-description">
-                        to solve the inaccuracy of the bucket design my team used to hold the scoring elements, i made a cad
-                        of a claw design which was one of my first few cad projects on my team. the claw arms were to be
-                        passively tied by rubber bands to the screws above it and two servos would push the claw arms down
-                        into the center of the pixel to hold it in place. i was inspired by tehnoz. though prototyped and
-                        proven to work, it required too much change on the robot then to implement.
-                    </p>
-
-                    <div class="image-gallery">
-                        <img src="photos/claw.png" alt="claw mechanism">
-                    </div>
-
-                    <div class="project-tech">
-                        <span class="tech-tag">servo actuation</span>
-                        <span class="tech-tag">passive tension</span>
-                        <span class="tech-tag">precision gripping</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- HEXAPOD PAGE -->
-        <div id="hexapod" class="page">
-            <div class="section">
-                <h2>hexapod walking robot</h2>
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <div>
-                            <div class="project-title">six-legged walking robot</div>
-                            <div class="project-date">personal project</div>
-                        </div>
-                    </div>
-
-                    <p class="project-description">
-                        complete hexapod robot designed from scratch featuring custom inverse kinematics, dynamic gait
-                        patterns, and modular leg assemblies for stable locomotion across varied terrain.
-                    </p>
-
-                    <a href="https://github.com/jzhao60/Hexapod" target="_blank" class="github-link">
-                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-                            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-                        </svg>
-                        view on github
                     </a>
 
-                    <div class="subsection">
-                        <h3>mechanical design</h3>
-                        <p>
-                            each leg features three degrees of freedom (coxa, femur, tibia) for complex movement patterns.
-                            body structure provides stable electronics platform while maintaining low center of gravity.
-                            custom servo mounting brackets reduce mechanical stress during operation.
-                        </p>
-                    </div>
+                    <a class="project-row" href="#mechanical-flower">
+                        <div class="thumb"><img src="photos/flower_1.jpg" alt="Mechanical flower lit up"></div>
+                        <div>
+                            <div class="row-title">Mechanical Flower</div>
+                            <div class="row-meta">2026</div>
+                            <span class="read-more">Read More &rarr;</span>
+                        </div>
+                    </a>
 
-                    <div class="subsection">
-                        <h3>kinematics & control</h3>
-                        <p>
-                            implemented inverse kinematics algorithms translating desired foot positions into servo angles
-                            for smooth, natural motion. supports multiple gait patterns: tripod gait for speed and wave gait
-                            for stability. real-time joint angle calculation maintains static stability with minimum three
-                            legs in ground contact.
-                        </p>
-                    </div>
+                    <a class="project-row" href="#into-the-deep-v2">
+                        <div class="thumb"><img src="photos/competition picture.png" alt="Into the Deep v2 robot"></div>
+                        <div>
+                            <div class="row-title">Into the Deep v2 Robot</div>
+                            <div class="row-meta">2024–2025 season</div>
+                            <span class="read-more">Read More &rarr;</span>
+                        </div>
+                    </a>
 
-                    <div class="project-tech">
-                        <span class="tech-tag">inverse kinematics</span>
-                        <span class="tech-tag">gait planning</span>
-                        <span class="tech-tag">servo control</span>
-                        <span class="tech-tag">3d printing</span>
-                        <span class="tech-tag">real-time control</span>
-                    </div>
+                    <a class="project-row" href="#into-the-deep-v1">
+                        <div class="thumb render"><img src="photos/itd bot.png" alt="Into the Deep v1 robot"></div>
+                        <div>
+                            <div class="row-title">Into the Deep v1 Robot</div>
+                            <div class="row-meta">2024–2025 season</div>
+                            <span class="read-more">Read More &rarr;</span>
+                        </div>
+                    </a>
+
+                    <a class="project-row" href="#hexapod">
+                        <div class="thumb blank">hexapod</div>
+                        <div>
+                            <div class="row-title">Hexapod Walking Robot</div>
+                            <div class="row-meta">Personal project</div>
+                            <span class="read-more">Read More &rarr;</span>
+                        </div>
+                    </a>
+
+                    <a class="project-row" href="#centerstage">
+                        <div class="thumb render"><img src="photos/swerve.png" alt="Swerve drive CAD"></div>
+                        <div>
+                            <div class="row-title">Centerstage</div>
+                            <div class="row-meta">2023–2024 season</div>
+                            <span class="read-more">Read More &rarr;</span>
+                        </div>
+                    </a>
                 </div>
-            </div>
+            </section>
         </div>
 
-        <footer>
-            <p>robotics cad portfolio jason zhao © 2024</p>
-        </footer>
-    </div>
+        <!-- ================= DECODE ================= -->
+        <article id="decode" class="page article">
+            <a class="back" href="#home">&larr; All projects</a>
+            <h1>Decode Robot</h1>
+            <div class="season">2025–2026 season</div>
+
+            <div class="part">
+                <p>Coming soon.</p>
+                <div class="figures">
+                    <img src="photos/decode.png" alt="Decode robot CAD render">
+                </div>
+            </div>
+        </article>
+
+        <!-- ================= MECHANICAL FLOWER ================= -->
+        <article id="mechanical-flower" class="page article">
+            <a class="back" href="#home">&larr; All projects</a>
+            <h1>Mechanical Flower</h1>
+            <div class="season">2026</div>
+
+            <div class="part">
+                <p>Coming soon.</p>
+                <div class="figures">
+                    <img src="photos/flower_1.jpg" alt="Mechanical flower lit up">
+                </div>
+            </div>
+        </article>
+
+        <!-- ================= INTO THE DEEP V2 ================= -->
+        <article id="into-the-deep-v2" class="page article">
+            <a class="back" href="#home">&larr; All projects</a>
+            <h1>Into the Deep v2 Robot</h1>
+            <div class="season">2024–2025 season</div>
+
+            <div class="part">
+                <h2>Robot v2: Complete Redesign</h2>
+                <div class="dates">December 2024 – March 2025</div>
+                <p>
+                    For this redesign of our team's ITD robot, I addressed the main concerns with the original robot
+                    by attaching the lift directly to the drivetrain instead of using a separate plate, and by using a
+                    wheel/spool assembly instead of a linkage. I also added a lot more crossbeams for stability.
+                </p>
+                <div class="figures">
+                    <img src="photos/competition picture.png" alt="Into the Deep v2 robot">
+                </div>
+
+                <h3>Carousel Wheel / Spool</h3>
+                <p>
+                    Due to the complexity and unreliability of the DRV4B, I changed it to a string-driven assembly,
+                    similar to the vertical extension but driven with servos. The spool had to be servo-driven because
+                    of the eight-motor limit on FTC robots, and the slide assembly needed to stay under a certain weight.
+                    The problem was that the servos couldn't output enough RPM to move the extendo at the speed needed
+                    for high cycles each match, so I used a series of inverse kinematics equations, compared against a
+                    1150 RPM motor, to calculate the gear ratio that gets as close as possible to the speed needed.
+                </p>
+                <div class="figures">
+                    <img src="photos/carosel.png" alt="Carousel wheel mechanism">
+                    <img src="photos/caro calcs.png" alt="Inverse kinematics calculations">
+                </div>
+
+                <h3>Arm / Claw Assembly</h3>
+                <p>
+                    Along with gaining another degree of freedom for rotating the claw, the claw design was changed to
+                    one open-sourced by Gear Wizards, FTC team 16917. The arm was also compacted and driven by one servo
+                    instead of two to save weight.
+                </p>
+                <div class="figures">
+                    <img src="photos/arm.png" alt="Arm and claw assembly">
+                </div>
+
+                <div class="tags"><span>Inverse kinematics</span><span>String drive</span><span>Servo control</span><span>Weight optimization</span></div>
+            </div>
+        </article>
+
+        <!-- ================= INTO THE DEEP V1 ================= -->
+        <article id="into-the-deep-v1" class="page article">
+            <a class="back" href="#home">&larr; All projects</a>
+            <h1>Into the Deep v1 Robot</h1>
+            <div class="season">2024–2025 season</div>
+
+            <div class="part">
+                <h2>Robot v1: Initial Design</h2>
+                <div class="dates">September 2024 – December 2024</div>
+                <p>
+                    My overall design for this year's game was an extendo on the lift that could intake from both the
+                    front and back of the robot to score the game elements. This is the first version of the robot I
+                    designed for the game, as my team later did a rebuild.
+                </p>
+                <div class="figures">
+                    <img src="photos/itd bot.png" alt="Robot v1 overview">
+                    <img src="photos/old bot.png" alt="Robot v1 side view">
+                </div>
+
+                <h3>Double Reverse Virtual Four-Bar (DRV4B)</h3>
+                <p>
+                    This design was inspired by FTC team 9614 Hyperion during their Centerstage season. I chose this
+                    linkage for its range of motion, since it can reach both in front of and behind its pivot point.
+                    However, it was bulky and needed too much torque. Its main issue was being cantilevered and poorly
+                    constrained, so the first stage of the linkage often failed to rotate the gears at the top. For the
+                    first qualifier of the year, we replaced it with a two-bar for reliability.
+                </p>
+                <div class="figures">
+                    <img src="photos/double reverse.png" alt="DRV4B linkage">
+                </div>
+
+                <h3>Slides Assembly</h3>
+                <div class="figures">
+                    <img src="photos/slides assembly.png" alt="Slides assembly">
+                    <img src="photos/slides.png" alt="Slide mechanism">
+                </div>
+
+                <h3>Stringing System</h3>
+                <p>
+                    For linear vertical extension, I used a complex rigging system that relies on only one motor per
+                    side to retract and extend. Its main issues were tensioning and stability, because the plate the
+                    slides were mounted on was unstable.
+                </p>
+                <div class="figures">
+                    <img src="photos/slides ex.png" alt="Slide extension diagram">
+                </div>
+
+                <div class="tags"><span>DRV4B linkage</span><span>Complex rigging</span><span>Dual-direction intake</span></div>
+            </div>
+
+            <div class="part">
+                <h2>Robot in Two Days</h2>
+                <div class="dates">September 2024</div>
+                <p>
+                    For Robot in Two Days, my team and I went with a telescoping mechanism using slides. I designed the
+                    pivot mechanism with 3D printed gears and put a Loony claw on the end of our slides. Instead of
+                    modeling the drivetrain, I measured the distances I needed and assembled the parts in CAD based on
+                    those measurements. The main issue was that I was unfamiliar with stringing, and the stringing
+                    didn't work.
+                </p>
+                <div class="figures">
+                    <img src="photos/ri3d.png" alt="Robot in two days CAD">
+                    <img src="photos/ri3d irl.png" alt="Robot in two days built">
+                </div>
+                <div class="tags"><span>Rapid prototyping</span><span>3D printed gears</span><span>Telescoping mechanism</span></div>
+            </div>
+        </article>
+
+        <!-- ================= HEXAPOD ================= -->
+        <article id="hexapod" class="page article">
+            <a class="back" href="#home">&larr; All projects</a>
+            <h1>Hexapod Walking Robot</h1>
+            <div class="season">Personal project</div>
+
+            <div class="part">
+                <p>
+                    A hexapod robot designed from scratch, with custom inverse kinematics, dynamic gait patterns and
+                    modular leg assemblies for stable walking across varied terrain.
+                </p>
+                <a class="ext-link" href="https://github.com/jzhao60/Hexapod" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+
+                <h3>Mechanical Design</h3>
+                <p>
+                    Each leg has three degrees of freedom (coxa, femur, tibia) for complex movement. The body gives the
+                    electronics a stable platform while keeping a low center of gravity, and custom servo mounting
+                    brackets reduce mechanical stress during operation.
+                </p>
+
+                <h3>Kinematics &amp; Control</h3>
+                <p>
+                    Inverse kinematics translates desired foot positions into servo angles for smooth, natural motion.
+                    It supports multiple gaits: a tripod gait for speed and a wave gait for stability. Joint angles are
+                    calculated in real time, keeping at least three legs on the ground for static stability.
+                </p>
+
+                <div class="tags"><span>Inverse kinematics</span><span>Gait planning</span><span>Servo control</span><span>3D printing</span><span>Real-time control</span></div>
+            </div>
+        </article>
+
+        <!-- ================= CENTERSTAGE ================= -->
+        <article id="centerstage" class="page article">
+            <a class="back" href="#home">&larr; All projects</a>
+            <h1>Centerstage</h1>
+            <div class="season">2023–2024 season</div>
+
+            <div class="part">
+                <h2>Swerve Drive System</h2>
+                <div class="dates">June 2024 – August 2024</div>
+                <p>
+                    For a team summer project, I spent two to three weeks making five different CAD designs until I
+                    settled on one I was happy with, then built it. The hardest part was making it compact, and while I
+                    wish I could have compacted it more, I'm happy with how it looks. Each pod is modular for easy
+                    assembly and integration with the rest of the robot. My favorite part was the battery holder, which
+                    connects the back two swerve pods and holds the battery with a sliding plate secured by two pins.
+                </p>
+                <div class="figures">
+                    <img src="photos/swerve.png" alt="Swerve drive CAD model">
+                    <img src="photos/swerve irl.png" alt="Swerve drive physical build">
+                </div>
+                <div class="tags"><span>Swerve drive</span><span>Modular design</span><span>Iterative development</span><span>Custom mounting</span></div>
+            </div>
+
+            <div class="part">
+                <h2>Lightweight Intake</h2>
+                <div class="dates">January 2024 – June 2024</div>
+                <p>
+                    Because the original flip-down intake was heavy, I designed a lighter one: the ramp attaches to the
+                    drivetrain instead of being part of the intake, and the plates are all PLA. To prevent dragging, the
+                    intake hovers over the pixels. Guides on the ramp and a cover on top keep the pixels from getting
+                    stuck. Its main issue was that it struggled to intake from preset stacks.
+                </p>
+                <div class="figures">
+                    <img src="photos/intake.png" alt="Intake mechanism">
+                </div>
+                <div class="tags"><span>Weight optimization</span><span>PLA construction</span><span>Anti-jam design</span></div>
+            </div>
+
+            <div class="part">
+                <h2>Precision Claw</h2>
+                <div class="dates">December 2023</div>
+                <p>
+                    To fix the inaccuracy of the bucket my team used to hold game elements, I designed a claw in CAD,
+                    one of my first CAD projects on the team. The claw arms were passively tied with rubber bands to the
+                    screws above them, and two servos pushed the arms down into the center of the pixel to hold it in
+                    place. I was inspired by Tehnoz. It was prototyped and proven to work, but it would have required
+                    too many changes to the robot at the time to implement.
+                </p>
+                <div class="figures">
+                    <img src="photos/claw.png" alt="Claw mechanism">
+                </div>
+                <div class="tags"><span>Servo actuation</span><span>Passive tension</span><span>Precision gripping</span></div>
+            </div>
+        </article>
+    </main>
+
+    <footer>Jason Zhao &copy; 2026 · Robotics CAD Portfolio</footer>
 
     <script>
-        function showPage(pageId) {
-            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-            document.getElementById(pageId).classList.add('active');
-
-            document.querySelectorAll('nav a').forEach(a => {
-                a.classList.toggle('active', a.dataset.page === pageId);
-            });
-
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+        function route() {
+            const id = (location.hash || '#home').slice(1);
+            const target = document.getElementById(id) || document.getElementById('home');
+            document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p === target));
+            window.scrollTo(0, 0);
         }
+        window.addEventListener('hashchange', route);
+        route();
     </script>
 </body>
 </html>
