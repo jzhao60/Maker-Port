@@ -342,7 +342,7 @@
 
                 <div class="project-list">
                     <a class="project-row" href="#decode">
-                        <div class="thumb render"><img src="photos/decode.png" alt="Decode robot CAD render"></div>
+                        <div class="thumb"><img src="photos/decode_1.png" alt="Decode robot on the field"></div>
                         <div>
                             <div class="row-title">Decode Robot</div>
                             <div class="row-meta">2025–2026 season</div>
@@ -351,7 +351,7 @@
                     </a>
 
                     <a class="project-row" href="#mechanical-flower">
-                        <div class="thumb"><img src="photos/flower_1.jpg" alt="Mechanical flower lit up"></div>
+                        <div class="thumb"><img src="photos/flower_2.png" alt="Mechanical flower"></div>
                         <div>
                             <div class="row-title">Mechanical Flower</div>
                             <div class="row-meta">2026</div>
@@ -360,7 +360,7 @@
                     </a>
 
                     <a class="project-row" href="#into-the-deep-v2">
-                        <div class="thumb"><img src="photos/competition picture.png" alt="Into the Deep v2 robot"></div>
+                        <div class="thumb"><img src="photos/itd2_2.png" alt="Into the Deep v2 robot at competition"></div>
                         <div>
                             <div class="row-title">Into the Deep v2 Robot</div>
                             <div class="row-meta">2024–2025 season</div>
@@ -369,7 +369,7 @@
                     </a>
 
                     <a class="project-row" href="#into-the-deep-v1">
-                        <div class="thumb render"><img src="photos/itd bot.png" alt="Into the Deep v1 robot"></div>
+                        <div class="thumb"><img src="photos/itd1_1.png" alt="Into the Deep v1 robot at competition"></div>
                         <div>
                             <div class="row-title">Into the Deep v1 Robot</div>
                             <div class="row-meta">2024–2025 season</div>
@@ -378,7 +378,7 @@
                     </a>
 
                     <a class="project-row" href="#hexapod">
-                        <div class="thumb blank">hexapod</div>
+                        <div class="thumb"><img src="photos/hexa_1.jpg" alt="Hexapod walking robot"></div>
                         <div>
                             <div class="row-title">Hexapod Walking Robot</div>
                             <div class="row-meta">Personal project</div>
@@ -405,10 +405,48 @@
             <div class="season">2025–2026 season</div>
 
             <div class="part">
-                <p>Coming soon.</p>
                 <div class="figures">
+                    <img src="photos/decode_1.png" alt="Decode robot on the field">
                     <img src="photos/decode.png" alt="Decode robot CAD render">
                 </div>
+
+                <h3>Intake</h3>
+                <p>
+                    The intake has been prototyped and uses three types of intake wheels, each chosen for a different
+                    amount of compliance. Rubber bands are the most compliant, so they grab the whiffle balls first.
+                    Vectored 3D printed mecanum wheels then line the balls up with the shooter. Because the mecanum
+                    wheels aren't very compliant, compliant wheels sit on the same shaft to pull balls straight toward
+                    the center when no vectoring is needed, where rubber bands would be too compliant.
+                </p>
+                <div class="figures">
+                    <img src="photos/decode_2.png" alt="Intake prototype with rubber bands, mecanum and compliant wheels">
+                </div>
+
+                <h3>Over-Centered Four-Bar Ball Stop</h3>
+                <p>
+                    This is one of the mechanisms I'm proudest of. The intake turned out to be so strong that it
+                    overpowered the servo originally meant to block balls from entering the shooter. I solved this with
+                    an over-centered four-bar linkage: once the linkage passes center, it locks in place, so the force
+                    of the balls pushes against the linkage itself instead of the servo.
+                </p>
+                <div class="figures">
+                    <img src="photos/oc_1.jpg" alt="Over-centered four-bar, closed">
+                    <img src="photos/oc_2.jpg" alt="Over-centered four-bar, open">
+                </div>
+
+                <h3>Transfer</h3>
+                <p>
+                    The first version moved balls to the shooter with a round belt conveyor. It was replaced by a
+                    servo-driven kicker made from intake tubing at the top, paired with a ramp.
+                </p>
+
+                <h3>Shooter</h3>
+                <p>
+                    The shooter uses brass flywheels for extra inertia, so they hold their speed between shots.
+                    Its adjustable hood was first driven by a two-bar linkage.
+                </p>
+
+                <div class="tags"><span>Over-centered linkage</span><span>Intake compliance</span><span>Mecanum vectoring</span><span>Flywheel shooter</span><span>Rapid prototyping</span></div>
             </div>
         </article>
 
@@ -419,10 +457,17 @@
             <div class="season">2026</div>
 
             <div class="part">
-                <p>Coming soon.</p>
+                <p>
+                    Inspired by Katakurist, this mechanical flower blooms at the push of its stem. The flower has an
+                    inner stem and an outer stem. Pushing the inner stem drives an over-centered four-bar linkage that
+                    swings the petals outward, where they lock open and reveal yellow LEDs, soldered together and wired
+                    directly to a 3V battery.
+                </p>
                 <div class="figures">
-                    <img src="photos/flower_1.jpg" alt="Mechanical flower lit up">
+                    <img src="photos/flower_2.png" alt="Mechanical flower open with LEDs lit">
+                    <img src="photos/flower_1.jpg" alt="Mechanical flower lit up, top view">
                 </div>
+                <div class="tags"><span>Over-centered linkage</span><span>Four-bar mechanism</span><span>Soldering</span><span>LED circuit</span></div>
             </div>
         </article>
 
@@ -441,7 +486,8 @@
                     wheel/spool assembly instead of a linkage. I also added a lot more crossbeams for stability.
                 </p>
                 <div class="figures">
-                    <img src="photos/competition picture.png" alt="Into the Deep v2 robot">
+                    <img src="photos/itd2_2.png" alt="Into the Deep v2 robot at competition">
+                    <img src="photos/itd2_1.png" alt="Into the Deep v2 robot CAD">
                 </div>
 
                 <h3>Carousel Wheel / Spool</h3>
@@ -455,7 +501,7 @@
                 </p>
                 <div class="figures">
                     <img src="photos/carosel.png" alt="Carousel wheel mechanism">
-                    <img src="photos/caro calcs.png" alt="Inverse kinematics calculations">
+                    <img src="photos/caro_calcs.png" alt="Inverse kinematics calculations">
                 </div>
 
                 <h3>Arm / Claw Assembly</h3>
@@ -487,8 +533,8 @@
                     designed for the game, as my team later did a rebuild.
                 </p>
                 <div class="figures">
-                    <img src="photos/itd bot.png" alt="Robot v1 overview">
-                    <img src="photos/old bot.png" alt="Robot v1 side view">
+                    <img src="photos/itd1_1.png" alt="Robot v1 at competition">
+                    <img src="photos/itd1_2.png" alt="Robot v1 CAD">
                 </div>
 
                 <h3>Double Reverse Virtual Four-Bar (DRV4B)</h3>
@@ -500,12 +546,12 @@
                     first qualifier of the year, we replaced it with a two-bar for reliability.
                 </p>
                 <div class="figures">
-                    <img src="photos/double reverse.png" alt="DRV4B linkage">
+                    <img src="photos/double_reverse.png" alt="DRV4B linkage">
                 </div>
 
                 <h3>Slides Assembly</h3>
                 <div class="figures">
-                    <img src="photos/slides assembly.png" alt="Slides assembly">
+                    <img src="photos/slides_assembly.png" alt="Slides assembly">
                     <img src="photos/slides.png" alt="Slide mechanism">
                 </div>
 
@@ -516,7 +562,7 @@
                     slides were mounted on was unstable.
                 </p>
                 <div class="figures">
-                    <img src="photos/slides ex.png" alt="Slide extension diagram">
+                    <img src="photos/slides_ex.png" alt="Slide extension diagram">
                 </div>
 
                 <div class="tags"><span>DRV4B linkage</span><span>Complex rigging</span><span>Dual-direction intake</span></div>
@@ -534,7 +580,7 @@
                 </p>
                 <div class="figures">
                     <img src="photos/ri3d.png" alt="Robot in two days CAD">
-                    <img src="photos/ri3d irl.png" alt="Robot in two days built">
+                    <img src="photos/ri3d_irl.png" alt="Robot in two days built">
                 </div>
                 <div class="tags"><span>Rapid prototyping</span><span>3D printed gears</span><span>Telescoping mechanism</span></div>
             </div>
@@ -551,6 +597,9 @@
                     A hexapod robot designed from scratch, with custom inverse kinematics, dynamic gait patterns and
                     modular leg assemblies for stable walking across varied terrain.
                 </p>
+                <div class="figures">
+                    <img src="photos/hexa_1.jpg" alt="Hexapod walking robot">
+                </div>
                 <a class="ext-link" href="https://github.com/jzhao60/Hexapod" target="_blank" rel="noopener">View on GitHub &rarr;</a>
 
                 <h3>Mechanical Design</h3>
@@ -589,7 +638,7 @@
                 </p>
                 <div class="figures">
                     <img src="photos/swerve.png" alt="Swerve drive CAD model">
-                    <img src="photos/swerve irl.png" alt="Swerve drive physical build">
+                    <img src="photos/swerve_irl.png" alt="Swerve drive physical build">
                 </div>
                 <div class="tags"><span>Swerve drive</span><span>Modular design</span><span>Iterative development</span><span>Custom mounting</span></div>
             </div>
